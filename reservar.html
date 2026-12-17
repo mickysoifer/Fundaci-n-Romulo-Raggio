@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservar entrada | Fundación Rómulo Raggio</title>
+    <meta name="description" content="Solicitá tu visita al Palacio Raggio: elegí día, horario y cantidad de visitantes. Salas gratis de lunes a viernes de 13 a 17 hs.">
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+    <header class="encabezado sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-romulo" aria-label="Navegación principal">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="logo fundacion romulo raggio.png" alt="Fundación Rómulo Raggio, ir al inicio" width="120" height="60">
+                </a>
+
+                <button class="navbar-toggler boton-menu" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent"
+                    aria-expanded="false"
+                    aria-label="Abrir menú">
+                    <span class="boton-menu-lineas" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </span>
+                    <span class="boton-menu-texto">Menú</span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-lg-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="agenda.html">Agenda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cursos.html">Cursos y talleres</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="palacio.html">Nuestra historia</a>
+                    </li>
+                        <li class="nav-item item-reserva">
+                            <a class="boton-reserva-nav active" aria-current="page" href="reservar.html">Reservar entrada</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido" class="pagina-reserva">
+        <header class="portada-pagina">
+            <div class="container">
+                <h1>Reservar entrada</h1>
+            </div>
+        </header>
+
+        <section class="seccion-reserva">
+            <div class="container">
+                <div class="row g-4 g-lg-5">
+                    <aside class="col-12 col-lg-4 reserva-info">
+                        <div class="reserva-datos">
+                            <div>
+                                <h2>Días y horarios</h2>
+                                <p>Lunes a viernes<br>De 13 a 17 hs.</p>
+                            </div>
+                            <div>
+                                <h2>Ubicación</h2>
+                                <p>
+                                    <a class="enlace-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Gaspar+Campos+861+Vicente+Lopez+Buenos+Aires" target="_blank" rel="noopener">
+                                        Gaspar Campos 861<br>Vicente López, Buenos Aires.
+                                    </a>
+                                </p>
+                                <p class="nota-mapa">Se abre en Google Maps</p>
+                            </div>
+                            <div>
+                                <h2>Entrada</h2>
+                                <p>Las salas se visitan gratis.</p>
+                            </div>
+                        </div>
+                        <div class="reserva-foto">
+                            <img src="foto 1.jpg" alt="Fachada del Palacio Raggio entre los jardines" loading="lazy">
+                        </div>
+                    </aside>
+
+                    <div class="col-12 col-lg-8">
+                        <div class="reserva-panel">
+                    <form id="formReserva" novalidate>
+                        <p class="reserva-actividad" id="reservaActividad" hidden>Estás reservando: <strong id="nombreActividad"></strong></p>
+                        <input type="hidden" name="Actividad" id="campoActividad" value="Visita a las salas">
+
+                        <div class="campo">
+                            <label for="nombre" class="form-label">Nombre y apellido</label>
+                            <input type="text" class="form-control" id="nombre" name="Nombre"
+                                autocomplete="name" required aria-describedby="avisoNombre">
+                            <p class="aviso-campo" id="avisoNombre">Escribí tu nombre y apellido.</p>
+                        </div>
+
+                        <div class="campo">
+                            <label for="email" class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control" id="email" name="Email"
+                                autocomplete="email" required aria-describedby="avisoEmail">
+                            <p class="aviso-campo" id="avisoEmail">Escribí un correo válido, por ejemplo nombre@correo.com.</p>
+                        </div>
+
+                        <div class="campo">
+                            <label for="fecha" class="form-label">Fecha de visita</label>
+                            <input type="date" class="form-control" id="fecha" name="Fecha"
+                                required aria-describedby="avisoFecha">
+                            <p class="aviso-campo" id="avisoFecha">Elegí la fecha de tu visita.</p>
+                        </div>
+
+                        <fieldset class="campo grupo-opciones">
+                            <legend class="form-label">Horario preferido</legend>
+                            <div class="opciones opciones-horario">
+                                <input type="radio" class="btn-check" name="Horario" id="horario1" value="13:00 hs." required>
+                                <label class="opcion" for="horario1">13:00</label>
+                                <input type="radio" class="btn-check" name="Horario" id="horario2" value="14:00 hs.">
+                                <label class="opcion" for="horario2">14:00</label>
+                                <input type="radio" class="btn-check" name="Horario" id="horario3" value="15:00 hs.">
+                                <label class="opcion" for="horario3">15:00</label>
+                                <input type="radio" class="btn-check" name="Horario" id="horario4" value="16:00 hs.">
+                                <label class="opcion" for="horario4">16:00</label>
+                            </div>
+                            <p class="aviso-campo">Elegí un horario.</p>
+                        </fieldset>
+
+                        <fieldset class="campo grupo-opciones">
+                            <legend class="form-label">Cantidad de visitantes</legend>
+                            <div class="opciones opciones-personas">
+                                <input type="radio" class="btn-check" name="Visitantes" id="personas1" value="1 persona" required>
+                                <label class="opcion" for="personas1">1</label>
+                                <input type="radio" class="btn-check" name="Visitantes" id="personas2" value="2 personas">
+                                <label class="opcion" for="personas2">2</label>
+                                <input type="radio" class="btn-check" name="Visitantes" id="personas3" value="3 personas">
+                                <label class="opcion" for="personas3">3</label>
+                                <input type="radio" class="btn-check" name="Visitantes" id="personas4" value="4 personas">
+                                <label class="opcion" for="personas4">4</label>
+                                <input type="radio" class="btn-check" name="Visitantes" id="personas5" value="5 personas">
+                                <label class="opcion" for="personas5">5</label>
+                                <input type="radio" class="btn-check" name="Visitantes" id="personas6" value="más de 5 personas">
+                                <label class="opcion" for="personas6">Más de 5</label>
+                            </div>
+                            <p class="aviso-campo">Elegí cuántas personas vienen.</p>
+                        </fieldset>
+
+                        <button type="submit" class="boton-visita boton-enviar">
+                            Solicitar visita
+                        </button>
+                    </form>
+
+                    <div id="mensajeReserva" class="mensaje-reserva" role="status" tabindex="-1" hidden>
+                        <img src="trama greca.png" alt="" class="mensaje-greca">
+                        <h3>¡Gracias por tu solicitud!</h3>
+                        <p class="mensaje-resumen" id="resumenReserva"></p>
+                        <p>
+                            Recibimos tus datos. La Fundación se pondrá en contacto
+                            para confirmar la disponibilidad de tu visita.
+                        </p>
+                        <div class="botones-visita">
+                            <button type="button" class="boton-visita" id="otraReserva">Hacer otra reserva</button>
+                            <a class="boton-consulta" href="index.html">Volver al inicio</a>
+                        </div>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footerseccion">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-12 col-md-3 footer-logo">
+                    <img src="logo fundacion romulo raggio.png"
+                         class="logo-footer"
+                         alt="Fundación Rómulo Raggio" width="190" height="95">
+                </div>
+                <div class="col-12 col-sm-6 col-md-3">
+                    <h3>Encontranos</h3>
+                    <p class="datos">
+                        Gaspar Campos 861<br>
+                        Vicente López, Buenos Aires
+                    </p>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3">
+                    <h3>Contacto</h3>
+                    <p class="datos">
+                        <a href="tel:+541147961456">+54 11 4796-1456</a><br>
+                        <a href="mailto:museopalacioraggio@gmail.com">museopalacioraggio@gmail.com</a>
+                    </p>
+                </div>
+                <div class="col-12 col-md-3">
+                    <h3>Seguinos</h3>
+                    <div class="redes">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                            <img src="Logo Instagram.png" alt="" width="38" height="38">
+                        </a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+                            <img src="Logo Facebook.png" alt="" width="38" height="38">
+                        </a>
+                        <a href="https://wa.me/541147961456" target="_blank" rel="noopener" aria-label="WhatsApp">
+                            <img src="Logo Whatsapp.png" alt="" width="38" height="38">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1873 @@
+/* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: full
+ * paper: #faf6ee (crema) · accent: #a9512e (terracota) · display: Cormorant Garamond · body: Manrope · hero: Split, solo en inicio · nav: barra verde fija, menú desplegable en mobile · footer: kept · signature: el arco neoclásico del hero, repetido como marco en Nuestra historia
+ * axes: light/high-contrast-serif/warm · posture: Split · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, la identidad es de la marca y se mantiene; la variedad viene del ritmo por capítulos de Nuestra historia */
+/* Hallmark · waive 38ii · los títulos en cursiva de Cormorant Garamond son parte de la identidad neoclásica del sitio, en todas las páginas */
+/* Hallmark · waive 24b · medidas de 6, 10 y 14px heredadas del TP2 en marcos y formularios, se mantienen por consistencia con la entrega original */
+
+/* =========================================================
+   1. VARIABLES (colores, tipografías, medidas)
+   ========================================================= */
+:root {
+    /* Paleta neoclásica */
+    --color-verde: #264a28;
+    --color-verde-oscuro: #1c381e;
+    --color-terracota: #a9512e;
+    --color-terracota-oscuro: #8a3f22;
+    --color-bordo: #8e303b;
+    --color-oro: #b49a69;
+    --color-oro-claro: #d9c99e;
+    --color-papel: #faf6ee;
+    --color-papel-2: #f5f2e9;
+    --color-papel-3: #faf6eb;
+    --color-blanco: #fffdf7;
+    --color-crema: #f8f0df;
+    --color-crema-2: #e8dfc5;
+    --color-tinta: #2b2721;
+    --color-tinta-2: #46463d;
+    --color-gris: #6b6559;
+    --color-linea: #c9c8b8;
+    --color-salvia: #dfe5d7;
+    --color-salvia-borde: #b9c3aa;
+    --color-sombra: rgba(38, 74, 40, 0.18);
+    --color-velo: rgba(28, 56, 30, 0.55);
+
+    /* Tipografías */
+    --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+    --font-body: 'Manrope', system-ui, sans-serif;
+
+    /* Medidas */
+    --alto-nav: 76px;
+    --radio-arco: 999px 999px 0 0;
+    --seccion: 64px;
+    --transicion: 0.2s ease;
+}
+
+@media (min-width: 992px) {
+    :root {
+        --seccion: 96px;
+    }
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+html,
+body {
+    overflow-x: clip;
+}
+
+html {
+    scroll-padding-top: calc(var(--alto-nav) + 72px);
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-tinta);
+    background-color: var(--color-papel);
+}
+
+h1,
+h2,
+h3 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-terracota);
+    outline-offset: 3px;
+}
+
+::selection {
+    background-color: var(--color-oro-claro);
+    color: var(--color-tinta);
+}
+
+.saltar-contenido {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 2000;
+    padding: 10px 16px;
+    background-color: var(--color-terracota);
+    color: var(--color-blanco);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.saltar-contenido:focus-visible {
+    top: 12px;
+}
+
+/* =========================================================
+   3. NAVBAR (mobile first)
+   ========================================================= */
+.encabezado {
+    z-index: 1030;
+}
+
+.navbar-romulo {
+    --bs-navbar-color: var(--color-crema);
+    --bs-navbar-hover-color: var(--color-oro-claro);
+    --bs-navbar-active-color: var(--color-oro-claro);
+    background-color: var(--color-verde);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-oro);
+}
+
+.navbar-brand {
+    padding: 0;
+    margin: 0;
+}
+
+.navbar-brand img {
+    width: 104px;
+    height: auto;
+    display: block;
+}
+
+/* Botón del menú: tres líneas que se convierten en una cruz */
+.boton-menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--color-oro);
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--color-crema);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background-color var(--transicion), border-color var(--transicion);
+}
+
+.boton-menu:hover {
+    background-color: var(--color-verde-oscuro);
+    border-color: var(--color-oro-claro);
+}
+
+.boton-menu:focus {
+    box-shadow: none;
+}
+
+.boton-menu:focus-visible {
+    outline: 2px solid var(--color-oro-claro);
+    outline-offset: 2px;
+}
+
+.boton-menu-lineas {
+    display: grid;
+    gap: 5px;
+    width: 22px;
+}
+
+.boton-menu-lineas span {
+    display: block;
+    height: 2px;
+    background-color: currentColor;
+    transition: transform var(--transicion), opacity var(--transicion);
+}
+
+.boton-menu[aria-expanded="true"] .boton-menu-lineas span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.boton-menu[aria-expanded="true"] .boton-menu-lineas span:nth-child(2) {
+    opacity: 0;
+}
+
+.boton-menu[aria-expanded="true"] .boton-menu-lineas span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Menú abierto en mobile: lista a todo el ancho */
+.navbar-romulo .collapsing {
+    transition: none;
+}
+
+.navbar-romulo .navbar-collapse.show {
+    animation: menu-aparece 0.25s ease;
+}
+
+@keyframes menu-aparece {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.navbar-romulo .navbar-nav {
+    margin-top: 12px;
+    padding: 8px 0 16px;
+    border-top: 1px solid var(--color-oro);
+}
+
+.navbar-romulo .nav-link {
+    display: block;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--color-velo);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    transition: color var(--transicion);
+}
+
+.navbar-romulo .nav-link.active {
+    color: var(--color-oro-claro);
+}
+
+.navbar-romulo .nav-link:focus-visible {
+    outline: 2px solid var(--color-oro-claro);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.item-reserva {
+    padding-top: 16px;
+}
+
+.boton-reserva-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 20px;
+    border: 1px solid var(--color-terracota);
+    background-color: var(--color-terracota);
+    color: var(--color-blanco);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color var(--transicion), border-color var(--transicion), color var(--transicion);
+}
+
+.boton-reserva-nav.active {
+    border-color: var(--color-oro-claro);
+    box-shadow: inset 0 -3px 0 var(--color-oro-claro);
+}
+
+.boton-reserva-nav:hover {
+    background-color: var(--color-terracota-oscuro);
+    border-color: var(--color-oro-claro);
+}
+
+.boton-reserva-nav:active {
+    transform: translateY(1px);
+}
+
+.boton-reserva-nav:focus-visible {
+    outline: 2px solid var(--color-oro-claro);
+    outline-offset: 2px;
+}
+
+/* Escritorio: menú horizontal */
+@media (min-width: 992px) {
+    .navbar-brand img {
+        width: 120px;
+    }
+
+    .navbar-romulo .navbar-collapse.show {
+        animation: none;
+    }
+
+    .navbar-romulo .navbar-nav {
+        align-items: center;
+        gap: 32px;
+        margin-top: 0;
+        padding: 0;
+        border-top: 0;
+    }
+
+    .navbar-romulo .nav-link {
+        position: relative;
+        padding: 6px 0;
+        border-bottom: 0;
+        font-size: 1.3rem;
+    }
+
+    .navbar-romulo .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background-color: var(--color-oro-claro);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform var(--transicion);
+    }
+
+    .navbar-romulo .nav-link:hover::after,
+    .navbar-romulo .nav-link.active::after {
+        transform: scaleX(1);
+    }
+
+    .item-reserva {
+        padding-top: 0;
+    }
+
+    .boton-reserva-nav {
+        display: inline-flex;
+        width: auto;
+        min-height: 44px;
+    }
+}
+
+/* =========================================================
+   4. BOTONES COMPARTIDOS
+   ========================================================= */
+.boton-visita {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 28px;
+    border: 1px solid var(--color-terracota);
+    border-radius: 0;
+    background-color: var(--color-terracota);
+    color: var(--color-blanco);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--transicion), border-color var(--transicion), color var(--transicion);
+}
+
+.boton-visita:hover {
+    background-color: var(--color-verde);
+    border-color: var(--color-verde);
+    color: var(--color-blanco);
+}
+
+.boton-visita:active {
+    transform: translateY(1px);
+}
+
+.boton-visita:disabled {
+    background-color: var(--color-linea);
+    border-color: var(--color-linea);
+    color: var(--color-tinta);
+    cursor: not-allowed;
+}
+
+.boton-consulta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 1px solid var(--color-verde);
+    background-color: transparent;
+    color: var(--color-verde);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--transicion), color var(--transicion);
+}
+
+.boton-consulta:hover {
+    background-color: var(--color-verde);
+    color: var(--color-blanco);
+}
+
+.boton-consulta:active {
+    transform: translateY(1px);
+}
+
+.botones-visita {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* =========================================================
+   5. INICIO: HERO (solo en esta página)
+   ========================================================= */
+.hero {
+    background-color: var(--color-papel);
+    background-image: url("fondo hero.jpg");
+    background-size: cover;
+    background-position: center;
+    padding: 48px 0 56px;
+}
+
+@media (min-width: 992px) {
+    .hero {
+        display: flex;
+        align-items: center;
+        min-height: calc(100svh - var(--alto-nav) - 52px);
+        padding: 56px 0;
+    }
+
+    .hero > .container {
+        width: 100%;
+    }
+}
+
+.texto-hero {
+    text-align: center;
+}
+
+#inicio h1 {
+    margin-bottom: 16px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--color-verde);
+}
+
+.hero-fundacion {
+    display: block;
+    margin-bottom: 4px;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--color-terracota);
+}
+
+.hero-nombre {
+    display: block;
+    font-size: clamp(3.25rem, 11vw, 7rem);
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.descripcion-hero {
+    margin-bottom: 28px;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-style: italic;
+    color: var(--color-terracota);
+}
+
+.imagen-hero {
+    display: flex;
+    justify-content: center;
+}
+
+.imagen-hero img {
+    width: min(78%, 400px);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 2px solid var(--color-terracota);
+    border-radius: var(--radio-arco);
+    padding: 6px;
+    background-color: var(--color-papel);
+    box-shadow: 14px 14px 0 -2px var(--color-papel-2), 14px 14px 0 0 var(--color-oro);
+}
+
+/* Cinta en movimiento */
+.cinta {
+    overflow: hidden;
+    background-color: var(--color-terracota);
+    padding: 10px 0;
+}
+
+.cinta-contenido {
+    display: flex;
+    width: max-content;
+    animation: desplazamiento 30s linear infinite;
+}
+
+.cinta:hover .cinta-contenido {
+    animation-play-state: paused;
+}
+
+.cinta-texto {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    padding-right: 48px;
+    white-space: nowrap;
+}
+
+.cinta-texto span {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--color-crema);
+}
+
+.cinta-texto .cinta-signo {
+    font-style: normal;
+    color: var(--color-oro-claro);
+}
+
+@keyframes desplazamiento {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cinta-contenido {
+        animation: none;
+        width: auto;
+        justify-content: center;
+    }
+
+    .cinta-texto {
+        flex-wrap: wrap;
+        justify-content: center;
+        white-space: normal;
+        gap: 8px 24px;
+        padding: 0 16px;
+    }
+
+    .cinta-texto[aria-hidden="true"] {
+        display: none;
+    }
+}
+
+/* =========================================================
+   6. INICIO: PRESENTACIÓN, CARTELERA Y VISITA
+   ========================================================= */
+.seccion-presentacion {
+    padding: var(--seccion) 0;
+    background-color: var(--color-salvia);
+    border-bottom: 1px solid var(--color-salvia-borde);
+}
+
+.seccion-presentacion .titulo-cartelera {
+    border-bottom-color: var(--color-salvia-borde);
+}
+
+.titulo-cartelera {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-linea);
+}
+
+.titulo-cartelera h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 6vw, 3.8rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.05;
+    color: var(--color-verde);
+}
+
+.bajada-seccion {
+    margin-bottom: 24px;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--color-tinta-2);
+}
+
+.enlace-palacio {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-terracota);
+    text-decoration: underline;
+    text-decoration-color: var(--color-oro);
+    text-underline-offset: 6px;
+    transition: color var(--transicion);
+}
+
+.enlace-palacio:hover {
+    color: var(--color-verde);
+}
+
+.marco-palacio {
+    border: 3px double var(--color-oro);
+    padding: 5px;
+}
+
+.marco-palacio img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+@media (min-width: 768px) {
+    .marco-palacio img {
+        height: 380px;
+    }
+}
+
+#carruselPalacio .carousel-control-prev-icon,
+#carruselPalacio .carousel-control-next-icon {
+    width: 44px;
+    height: 44px;
+    background-color: var(--color-papel);
+    background-size: 45%;
+    border: 1px solid var(--color-oro);
+    filter: none;
+    --bs-carousel-control-icon-filter: none;
+}
+
+#carruselPalacio .carousel-control-prev-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23264a28'%3e%3cpath d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z'/%3e%3c/svg%3e");
+}
+
+#carruselPalacio .carousel-control-next-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23264a28'%3e%3cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+#carruselPalacio .carousel-control-prev,
+#carruselPalacio .carousel-control-next {
+    opacity: 1;
+    width: 64px;
+}
+
+#carruselPalacio .carousel-control-prev:focus-visible span,
+#carruselPalacio .carousel-control-next:focus-visible span {
+    outline: 2px solid var(--color-terracota);
+    outline-offset: 2px;
+}
+
+.seccion-cartelera {
+    background-color: var(--color-papel-2);
+    padding: var(--seccion) 0;
+}
+
+.tarjeta-cartelera {
+    height: 100%;
+}
+
+.marco-imagen {
+    border: 3px double var(--color-oro);
+    padding: 5px;
+}
+
+.marco-imagen img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    display: block;
+}
+
+.tarjeta-cartelera h3 {
+    margin: 18px 0 10px;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--color-terracota);
+}
+
+.tarjeta-cartelera p {
+    margin-bottom: 8px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-tinta-2);
+}
+
+.tarjeta-cartelera .info-cartelera {
+    margin: 4px 0 12px;
+    font-size: 0.9rem;
+    color: var(--color-gris);
+}
+
+.tarjeta-cartelera .boton-evento {
+    margin-top: 4px;
+}
+
+.etiqueta-cartelera,
+.categoria-agenda,
+.categoria-evento {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: var(--color-salvia);
+    color: var(--color-verde);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.separador-greca {
+    display: flex;
+    justify-content: center;
+    padding: 12px 0;
+    background-color: var(--color-papel-2);
+}
+
+.separador-greca img {
+    width: 100%;
+    height: 28px;
+    object-fit: cover;
+    opacity: 0.65;
+}
+
+.seccion-visita {
+    background-color: var(--color-papel-2);
+    padding: var(--seccion) 0;
+}
+
+.seccion-visita h2 {
+    margin-bottom: 24px;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 6vw, 3.5rem);
+    font-weight: 500;
+    font-style: italic;
+    color: var(--color-verde);
+}
+
+.seccion-visita p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--color-tinta-2);
+}
+
+.seccion-visita p.estado-visita {
+    color: var(--color-terracota);
+    font-weight: 600;
+}
+
+.enlace-texto,
+.enlace-mapa {
+    color: var(--color-terracota);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-oro);
+    text-underline-offset: 4px;
+    transition: color var(--transicion);
+}
+
+.enlace-texto:hover,
+.enlace-mapa:hover {
+    color: var(--color-verde);
+}
+
+.nota-mapa {
+    margin-top: 4px !important;
+    font-size: 0.85rem !important;
+    color: var(--color-gris) !important;
+}
+
+.mapa-visita {
+    border: 3px double var(--color-oro);
+    padding: 5px;
+    background-color: var(--color-papel-3);
+}
+
+.mapa-visita iframe {
+    display: block;
+    border: 0;
+}
+
+/* =========================================================
+   7. FOOTER
+   ========================================================= */
+.footerseccion {
+    background-color: var(--color-verde);
+    color: var(--color-papel-2);
+    padding: 48px 0 32px;
+}
+
+.footer-logo {
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .footer-logo {
+        text-align: left;
+    }
+}
+
+.logo-footer {
+    width: 170px;
+    max-width: 100%;
+    height: auto;
+}
+
+.footerseccion h3 {
+    margin-bottom: 12px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--color-oro-claro);
+}
+
+.footerseccion .datos {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--color-crema-2);
+    overflow-wrap: anywhere;
+}
+
+.footerseccion .datos a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-oro);
+    text-underline-offset: 4px;
+    transition: color var(--transicion);
+}
+
+.footerseccion .datos a:hover {
+    color: var(--color-oro-claro);
+}
+
+.footerseccion a:focus-visible {
+    outline-color: var(--color-oro-claro);
+}
+
+.redes {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.redes a {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 50%;
+    transition: opacity var(--transicion), transform var(--transicion);
+}
+
+.redes a:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+.redes img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+/* =========================================================
+   8. PÁGINA RESERVAR ENTRADA Y FORMULARIO
+   ========================================================= */
+.pagina-reserva {
+    background-color: var(--color-papel-2);
+}
+
+.seccion-reserva {
+    padding: 48px 0 var(--seccion);
+}
+
+.reserva-datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--color-oro);
+}
+
+.reserva-datos h2 {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--color-verde);
+}
+
+.reserva-datos p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-tinta-2);
+}
+
+.reserva-foto {
+    display: none;
+}
+
+@media (min-width: 992px) {
+    .reserva-datos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reserva-foto {
+        display: flex;
+        justify-content: center;
+        margin-top: 32px;
+    }
+
+    .reserva-foto img {
+        width: min(100%, 300px);
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border: 2px solid var(--color-terracota);
+        border-radius: var(--radio-arco);
+        padding: 6px;
+        background-color: var(--color-papel);
+    }
+}
+
+.reserva-panel {
+    padding: 24px 20px 28px;
+    border: 3px double var(--color-oro);
+    background-color: var(--color-papel);
+}
+
+@media (min-width: 768px) {
+    .reserva-panel {
+        padding: 36px 40px 40px;
+    }
+}
+
+.reserva-actividad {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--color-terracota);
+    background-color: var(--color-papel-3);
+    color: var(--color-tinta-2);
+}
+
+.reserva-actividad strong {
+    color: var(--color-verde);
+}
+
+.campo {
+    margin-bottom: 20px;
+}
+
+fieldset.campo {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.reserva-panel .form-label {
+    display: block;
+    float: none;
+    width: auto;
+    margin-bottom: 8px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-verde);
+}
+
+.reserva-panel .form-control {
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-oro);
+    border-radius: 0;
+    background-color: var(--color-blanco);
+    color: var(--color-tinta);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color var(--transicion);
+}
+
+.reserva-panel .form-control:hover {
+    border-color: var(--color-verde);
+}
+
+.reserva-panel .form-control:focus {
+    border-color: var(--color-terracota);
+    box-shadow: none;
+}
+
+.reserva-panel .form-control:focus-visible {
+    outline: 2px solid var(--color-terracota);
+    outline-offset: 1px;
+}
+
+/* Formulario: puntas redondeadas en campos y botones */
+.reserva-panel .form-control,
+.reserva-panel .opcion,
+.reserva-panel .boton-visita,
+.reserva-panel .boton-consulta,
+.reserva-panel .mensaje-resumen {
+    border-radius: 12px;
+}
+
+/* Opciones como botones (horario y cantidad) */
+.opciones {
+    display: grid;
+    gap: 8px;
+}
+
+.opciones-horario {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.opciones-personas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 576px) {
+    .opciones-personas {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+.opcion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 8px 6px;
+    border: 1px solid var(--color-oro);
+    background-color: var(--color-blanco);
+    color: var(--color-verde);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--transicion), border-color var(--transicion), color var(--transicion);
+}
+
+.opcion:hover {
+    border-color: var(--color-verde);
+    background-color: var(--color-salvia);
+}
+
+.btn-check:active + .opcion {
+    transform: translateY(1px);
+}
+
+.btn-check:checked + .opcion {
+    border-color: var(--color-verde);
+    background-color: var(--color-verde);
+    color: var(--color-crema);
+}
+
+.btn-check:focus-visible + .opcion {
+    outline: 2px solid var(--color-terracota);
+    outline-offset: 2px;
+}
+
+.btn-check:disabled + .opcion {
+    border-color: var(--color-linea);
+    background-color: var(--color-papel-2);
+    color: var(--color-gris);
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+/* Avisos de error: solo aparecen después de intentar enviar */
+.aviso-campo {
+    display: none;
+    margin: 6px 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-bordo);
+}
+
+.validado .form-control:invalid {
+    border-color: var(--color-bordo);
+    background-color: var(--color-papel-3);
+}
+
+.validado .form-control:invalid ~ .aviso-campo,
+.validado .grupo-opciones:has(:invalid) .aviso-campo {
+    display: block;
+}
+
+.validado .grupo-opciones:has(:invalid) .opcion {
+    border-color: var(--color-bordo);
+}
+
+.boton-enviar {
+    width: 100%;
+    margin-top: 8px;
+}
+
+@media (min-width: 576px) {
+    .boton-enviar {
+        width: auto;
+    }
+}
+
+/* Mensaje de confirmación */
+.mensaje-reserva {
+    padding: 16px 4px 4px;
+    text-align: center;
+    animation: confirmacion 0.35s ease;
+}
+
+.mensaje-reserva:focus {
+    outline: none;
+}
+
+.mensaje-greca {
+    width: 100%;
+    height: 22px;
+    object-fit: cover;
+    opacity: 0.6;
+    margin-bottom: 20px;
+}
+
+.mensaje-reserva h3 {
+    margin-bottom: 12px;
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--color-verde);
+}
+
+.mensaje-reserva .botones-visita {
+    justify-content: center;
+}
+
+.mensaje-reserva p {
+    margin: 0 auto 12px;
+    max-width: 40ch;
+    line-height: 1.7;
+    color: var(--color-tinta-2);
+}
+
+.mensaje-reserva .mensaje-resumen {
+    padding: 14px 16px;
+    border: 1px solid var(--color-oro);
+    background-color: var(--color-blanco);
+    color: var(--color-verde);
+    font-weight: 600;
+}
+
+@keyframes confirmacion {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* =========================================================
+   9. TÍTULOS DE PÁGINA
+   ========================================================= */
+/* Banda con el nombre de la página (Agenda, Cursos y talleres,
+   Nuestra historia, Reservar entrada). Fondo liso, sin imagen. */
+.portada-pagina {
+    padding: 48px 0 40px;
+    background-color: var(--color-crema);
+    border-bottom: 1px solid var(--color-oro);
+    text-align: center;
+}
+
+.portada-pagina h1 {
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1;
+    color: var(--color-bordo);
+}
+
+.portada-pagina h1::after {
+    content: "";
+    display: block;
+    width: 96px;
+    height: 1px;
+    margin: 20px auto 0;
+    background-color: var(--color-oro);
+}
+
+.portada-lead {
+    max-width: 44ch;
+    margin: 16px auto 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+    line-height: 1.45;
+    color: var(--color-tinta-2);
+}
+
+@media (min-width: 992px) {
+    .portada-pagina {
+        padding: 64px 0 48px;
+    }
+}
+.titulo-agenda,
+.titulo-cursos,
+.titulo-eventos {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.titulo-agenda::after,
+.titulo-cursos::after,
+.titulo-eventos::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-oro);
+}
+
+.titulo-agenda h2,
+.titulo-cursos h2,
+.titulo-eventos h2,
+.titulo-preguntas h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 7vw, 3.5rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--color-verde);
+}
+
+.titulo-cursos h2 {
+    color: var(--color-verde);
+}
+
+.encabezado-pagina {
+    margin-bottom: 40px;
+}
+
+.encabezado-pagina .titulo-cursos {
+    margin-bottom: 16px;
+}
+
+.bajada-pagina {
+    max-width: 62ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+    line-height: 1.5;
+    color: var(--color-tinta-2);
+}
+
+/* =========================================================
+   10. AGENDA
+   ========================================================= */
+.pagina-agenda {
+    background-color: var(--color-papel-2);
+    padding: 48px 0 32px;
+}
+
+.tarjeta-agenda {
+    height: 100%;
+    border: 1px solid var(--color-oro);
+    overflow: hidden;
+    background-color: var(--color-papel-3);
+}
+
+.imagen-agenda {
+    width: 100%;
+    height: 220px;
+}
+
+.imagen-agenda img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.contenido-agenda {
+    padding: 20px 24px 24px;
+}
+
+.contenido-agenda h2 {
+    margin-bottom: 8px;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--color-verde);
+}
+
+.descripcion-agenda {
+    margin-bottom: 16px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--color-tinta);
+}
+
+/* Lista de eventos (agenda y cursos) */
+.seccion-eventos {
+    background-color: var(--color-papel-2);
+    padding: 32px 0 var(--seccion);
+}
+
+.evento {
+    border: 3px double var(--color-oro);
+    background-color: var(--color-papel-3);
+    padding: 16px;
+    margin-bottom: 16px;
+    transition: border-color var(--transicion), transform var(--transicion);
+}
+
+.evento:hover {
+    border-color: var(--color-terracota);
+}
+
+.fecha-evento {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 4px 12px 4px 0;
+    border-right: 1px solid var(--color-bordo);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-bordo);
+}
+
+.fecha-evento .dia {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.info-evento h3 {
+    margin-bottom: 4px;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 500;
+    color: var(--color-verde);
+}
+
+.info-evento p {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-tinta);
+}
+
+.categoria-evento {
+    background-color: transparent;
+    padding: 0;
+    color: var(--color-bordo);
+}
+
+.datos-evento {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--color-tinta);
+}
+
+.datos-evento p {
+    margin-bottom: 4px;
+}
+
+.boton-evento,
+.boton-curso,
+.boton-agenda {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    text-align: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--color-bordo);
+    background-color: transparent;
+    color: var(--color-bordo);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transicion), color var(--transicion);
+}
+
+.boton-evento:hover,
+.boton-curso:hover,
+.boton-agenda:hover {
+    background-color: var(--color-bordo);
+    color: var(--color-papel-3);
+}
+
+.boton-evento:active,
+.boton-curso:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   11. CURSOS
+   ========================================================= */
+.pagina-cursos {
+    background-color: var(--color-papel);
+}
+
+.seccion-cursos {
+    padding: 48px 0 var(--seccion);
+}
+
+.tarjeta-curso {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-papel-3);
+    border: 1px solid var(--color-oro);
+    overflow: hidden;
+}
+
+.imagen-curso {
+    height: 240px;
+    overflow: hidden;
+}
+
+.imagen-curso img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.tarjeta-curso {
+    transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.tarjeta-curso:hover {
+    border-color: var(--color-terracota);
+    box-shadow: 6px 6px 0 0 var(--color-oro-claro);
+}
+
+.contenido-curso {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    padding: 20px 24px 24px;
+}
+
+.contenido-curso h2 {
+    margin-bottom: 8px;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--color-verde);
+}
+
+.contenido-curso p {
+    flex: 1;
+    margin-bottom: 20px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.45;
+    color: var(--color-tinta);
+}
+
+.seccion-preguntas {
+    background-color: var(--color-papel-2);
+    padding: 0 0 var(--seccion);
+}
+
+.titulo-preguntas {
+    margin-bottom: 24px;
+}
+
+#preguntasCursos .accordion-item {
+    background-color: transparent;
+    border: 1px solid var(--color-oro);
+    border-radius: 0;
+    margin-bottom: 10px;
+}
+
+#preguntasCursos .accordion-button {
+    background-color: transparent;
+    color: var(--color-tinta);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    padding: 16px 20px;
+    box-shadow: none;
+}
+
+#preguntasCursos .accordion-button:not(.collapsed) {
+    color: var(--color-verde);
+}
+
+#preguntasCursos .accordion-button:focus {
+    box-shadow: none;
+}
+
+#preguntasCursos .accordion-button:focus-visible {
+    outline: 2px solid var(--color-terracota);
+    outline-offset: -2px;
+}
+
+#preguntasCursos .accordion-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--color-tinta-2);
+    padding: 0 20px 20px;
+}
+
+/* =========================================================
+   12. NUESTRA HISTORIA (capítulos)
+   ========================================================= */
+.pagina-historia {
+    background-color: var(--color-papel-2);
+    color: var(--color-tinta);
+}
+
+/* Índice de capítulos: queda fijo debajo de la navbar y marca dónde estás */
+.indice-historia {
+    position: sticky;
+    top: var(--alto-nav);
+    z-index: 1010;
+    background-color: var(--color-papel);
+    border-top: 1px solid var(--color-oro);
+    border-bottom: 1px solid var(--color-oro);
+}
+
+.indice-historia .nav {
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    list-style: none;
+}
+
+.indice-historia .nav::-webkit-scrollbar {
+    display: none;
+}
+
+.indice-historia .nav-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-bottom: 2px solid transparent;
+    color: var(--color-tinta-2);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color var(--transicion), border-color var(--transicion);
+}
+
+.indice-historia .nav-link:hover {
+    color: var(--color-bordo);
+}
+
+.indice-historia .nav-link.active {
+    color: var(--color-bordo);
+    border-bottom-color: var(--color-terracota);
+}
+
+.indice-historia .nav-link:focus-visible {
+    outline: 2px solid var(--color-terracota);
+    outline-offset: -2px;
+}
+
+.numeral {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-oro);
+}
+
+@media (min-width: 992px) {
+    .indice-historia .nav {
+        justify-content: center;
+        gap: 24px;
+    }
+}
+
+/* Cada capítulo */
+.capitulo {
+    position: relative;
+    padding: var(--seccion) 0;
+    border-bottom: 1px solid var(--color-oro);
+}
+
+.capitulo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .capitulo-grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: 56px;
+    }
+
+    .capitulo-invertido .capitulo-grid {
+        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    }
+
+    .capitulo-invertido .capitulo-imagen {
+        order: -1;
+    }
+
+    .capitulo-palacio .capitulo-grid {
+        grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    }
+}
+
+.capitulo-texto h2 {
+    margin-bottom: 20px;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.05;
+    color: var(--color-bordo);
+}
+
+.numeral-grande {
+    display: block;
+    margin-bottom: 4px;
+    font-size: clamp(4.5rem, 12vw, 7.5rem);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-oro);
+}
+
+.capitulo-texto p {
+    max-width: 52ch;
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--color-tinta);
+}
+
+.capitulo-imagen {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* Marco ancho con doble filete dorado (capítulo I) */
+.marco-ancho {
+    border: 3px double var(--color-oro);
+    padding: 6px;
+    background-color: var(--color-papel);
+}
+
+.marco-ancho img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+/* Arco neoclásico (capítulos II y IV), el mismo del hero */
+.arco {
+    width: min(86%, 380px);
+    aspect-ratio: 4 / 5;
+    padding: 6px;
+    border: 2px solid var(--color-terracota);
+    border-radius: var(--radio-arco);
+    background-color: var(--color-papel);
+    box-shadow: 16px 16px 0 -2px var(--color-papel-2), 16px 16px 0 0 var(--color-oro);
+}
+
+.arco img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radio-arco);
+    display: block;
+}
+
+/* Capítulo III: banda verde con medallón */
+.capitulo-destacado {
+    background-color: var(--color-verde);
+    border-bottom: 0;
+}
+
+.capitulo-destacado .capitulo-texto h2 {
+    color: var(--color-oro-claro);
+}
+
+.capitulo-destacado .numeral-grande {
+    -webkit-text-stroke-color: var(--color-oro-claro);
+}
+
+.capitulo-destacado .capitulo-texto p {
+    color: var(--color-crema-2);
+}
+
+.capitulo-destacado .nota-archivo {
+    margin-top: 20px;
+    padding-left: 16px;
+    border-left: 2px solid var(--color-oro);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--color-oro-claro);
+}
+
+.medallon {
+    width: min(80%, 340px);
+    aspect-ratio: 1 / 1;
+    padding: 8px;
+    border: 3px double var(--color-oro-claro);
+    border-radius: 50%;
+}
+
+.medallon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+/* Carrusel del capítulo IV dentro del arco */
+.capitulo-carrusel {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.arco-carrusel .carousel-inner,
+.arco-carrusel .carousel-item {
+    height: 100%;
+    border-radius: var(--radio-arco);
+}
+
+.carrusel-pie {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: min(100%, 380px);
+}
+
+.carrusel-leyenda {
+    flex: 1;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-style: italic;
+    text-align: center;
+    color: var(--color-tinta-2);
+}
+
+.carrusel-flecha {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-oro);
+    border-radius: 50%;
+    background-color: var(--color-papel);
+    transition: background-color var(--transicion), border-color var(--transicion);
+}
+
+.carrusel-flecha:hover {
+    background-color: var(--color-salvia);
+    border-color: var(--color-verde);
+}
+
+.carrusel-flecha:focus-visible {
+    outline: 2px solid var(--color-terracota);
+    outline-offset: 2px;
+}
+
+.carrusel-flecha .carousel-control-prev-icon,
+.carrusel-flecha .carousel-control-next-icon {
+    width: 18px;
+    height: 18px;
+    filter: none;
+}
+
+.carrusel-flecha .carousel-control-prev-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23264a28'%3e%3cpath d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z'/%3e%3c/svg%3e");
+}
+
+.carrusel-flecha .carousel-control-next-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23264a28'%3e%3cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+/* Cierre de la página */
+.historia-cierre {
+    padding: var(--seccion) 0;
+    background-color: var(--color-papel-2);
+    text-align: center;
+}
+
+.historia-cierre h2 {
+    margin-bottom: 12px;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 6vw, 3.5rem);
+    font-weight: 500;
+    font-style: italic;
+    color: var(--color-verde);
+}
+
+.historia-cierre p {
+    margin: 0 auto;
+    max-width: 48ch;
+    color: var(--color-tinta-2);
+}
+
+.historia-cierre .botones-visita {
+    justify-content: center;
+}
+
+/* Aparición suave de los capítulos al hacer scroll.
+   Solo se oculta si el script está activo y la persona no pidió reducir el movimiento. */
+.js.revela .revelar {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js.revela .revelar.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* =========================================================
+   13. MOVIMIENTO REDUCIDO
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js.revela .revelar {
+        opacity: 1;
+        transform: none;
+    }
+}

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda | Fundación Rómulo Raggio</title>
+    <meta name="description" content="Exposiciones y próximos eventos en el Palacio Raggio: conciertos, talleres y charlas.">
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+    <header class="encabezado sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-romulo" aria-label="Navegación principal">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="logo fundacion romulo raggio.png" alt="Fundación Rómulo Raggio, ir al inicio" width="120" height="60">
+                </a>
+
+                <button class="navbar-toggler boton-menu" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent"
+                    aria-expanded="false"
+                    aria-label="Abrir menú">
+                    <span class="boton-menu-lineas" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </span>
+                    <span class="boton-menu-texto">Menú</span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-lg-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="agenda.html">Agenda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cursos.html">Cursos y talleres</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="palacio.html">Nuestra historia</a>
+                    </li>
+                        <li class="nav-item item-reserva">
+                            <a class="boton-reserva-nav" href="reservar.html">Reservar entrada</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido">
+        <header class="portada-pagina">
+            <div class="container">
+                <h1>Agenda</h1>
+            </div>
+        </header>
+
+        <section class="pagina-agenda">
+            <div class="container">
+                <div class="titulo-agenda">
+                    <h2>Exposiciones</h2>
+                </div>
+                <div class="row g-4">
+                <div class="col-12 col-lg-6">
+                    <article class="tarjeta-agenda">
+                        <div class="row g-0 h-100">
+                            <div class="col-12 col-md-5">
+                                <div class="imagen-agenda h-100">
+                                    <img src="arte joven.png" alt="Escultura de la muestra de arte joven" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-7">
+                                <div class="contenido-agenda">
+                                    <h2>Muestra de Arte Joven</h2>
+                                    <p class="descripcion-agenda">Artistas de 20 a 40 años en cerámica, dibujo, escultura y arte textil.</p>
+                                    <span class="categoria-agenda">Muestra temporal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <article class="tarjeta-agenda">
+                        <div class="row g-0 h-100">
+                            <div class="col-12 col-md-5">
+                                <div class="imagen-agenda h-100">
+                                    <img src="coleccion permanente.png" alt="Paisaje de la colección permanente" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-7">
+                                <div class="contenido-agenda">
+                                    <h2>Colección permanente</h2>
+                                    <p class="descripcion-agenda">Una selección del patrimonio artístico argentino de la Fundación.</p>
+                                    <span class="categoria-agenda">Colección permanente</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                </div>
+            </div>
+        </section>
+
+    <div class="separador-greca" aria-hidden="true">
+        <img src="trama greca.png" alt="">
+    </div>
+
+        <section class="seccion-eventos">
+            <div class="container">
+                <div class="titulo-eventos">
+                    <h2>Próximos eventos</h2>
+                </div>
+            <article class="evento">
+                <div class="row align-items-center g-3">
+                    <div class="col-3 col-md-2 col-lg-1">
+                        <p class="fecha-evento">
+                            <span class="dia">21</span>
+                            <span>NOV</span>
+                            <span>SÁB</span>
+                        </p>
+                    </div>
+                    <div class="col-9 col-md-10 col-lg-6">
+                        <div class="info-evento">
+                            <h3>Música de cámara bajo la cúpula</h3>
+                            <p>Cuarteto de cuerdas con obras de Mozart y Piazzolla.</p>
+                            <span class="categoria-evento">Concierto</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 col-lg-3">
+                        <div class="datos-evento">
+                                <p>20 hs</p>
+                                <p>Salón principal</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 col-lg-2">
+                        <div class="accion-evento">
+                            <a class="boton-evento" href="reservar.html?actividad=M%C3%BAsica%20de%20c%C3%A1mara%20bajo%20la%20c%C3%BApula">Reservar entrada</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="evento">
+                <div class="row align-items-center g-3">
+                    <div class="col-3 col-md-2 col-lg-1">
+                        <p class="fecha-evento">
+                            <span class="dia">26</span>
+                            <span>NOV</span>
+                            <span>JUE</span>
+                        </p>
+                    </div>
+                    <div class="col-9 col-md-10 col-lg-6">
+                        <div class="info-evento">
+                            <h3>Taller de grabado</h3>
+                            <p>Introducción a la xilografía: tallado, entintado y estampado.</p>
+                            <span class="categoria-evento">Taller</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 col-lg-3">
+                        <div class="datos-evento">
+                                <p>16 a 18 hs</p>
+                                <p>Aula de artes</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 col-lg-2">
+                        <div class="accion-evento">
+                            <a class="boton-evento" href="reservar.html?actividad=Taller%20de%20grabado">Reservar entrada</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="evento">
+                <div class="row align-items-center g-3">
+                    <div class="col-3 col-md-2 col-lg-1">
+                        <p class="fecha-evento">
+                            <span class="dia">28</span>
+                            <span>NOV</span>
+                            <span>SÁB</span>
+                        </p>
+                    </div>
+                    <div class="col-9 col-md-10 col-lg-6">
+                        <div class="info-evento">
+                            <h3>Encuentro con los artistas</h3>
+                            <p>Los artistas comparten sus procesos y recorren las salas con el público.</p>
+                            <span class="categoria-evento">Charla</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 col-lg-3">
+                        <div class="datos-evento">
+                                <p>16 hs</p>
+                                <p>Salas del Palacio</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 col-lg-2">
+                        <div class="accion-evento">
+                            <a class="boton-evento" href="reservar.html?actividad=Encuentro%20con%20los%20artistas">Reservar entrada</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="evento">
+                <div class="row align-items-center g-3">
+                    <div class="col-3 col-md-2 col-lg-1">
+                        <p class="fecha-evento">
+                            <span class="dia">5</span>
+                            <span>DIC</span>
+                            <span>SÁB</span>
+                        </p>
+                    </div>
+                    <div class="col-9 col-md-10 col-lg-6">
+                        <div class="info-evento">
+                            <h3>Ciclo de música argentina</h3>
+                            <p>Recorrido por obras de compositores nacionales.</p>
+                            <span class="categoria-evento">Concierto</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 col-lg-3">
+                        <div class="datos-evento">
+                                <p>20 hs</p>
+                                <p>Salón principal</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 col-lg-2">
+                        <div class="accion-evento">
+                            <a class="boton-evento" href="reservar.html?actividad=Ciclo%20de%20m%C3%BAsica%20argentina">Reservar entrada</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footerseccion">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-12 col-md-3 footer-logo">
+                    <img src="logo fundacion romulo raggio.png"
+                         class="logo-footer"
+                         alt="Fundación Rómulo Raggio" width="190" height="95">
+                </div>
+                <div class="col-12 col-sm-6 col-md-3">
+                    <h3>Encontranos</h3>
+                    <p class="datos">
+                        Gaspar Campos 861<br>
+                        Vicente López, Buenos Aires
+                    </p>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3">
+                    <h3>Contacto</h3>
+                    <p class="datos">
+                        <a href="tel:+541147961456">+54 11 4796-1456</a><br>
+                        <a href="mailto:museopalacioraggio@gmail.com">museopalacioraggio@gmail.com</a>
+                    </p>
+                </div>
+                <div class="col-12 col-md-3">
+                    <h3>Seguinos</h3>
+                    <div class="redes">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                            <img src="Logo Instagram.png" alt="" width="38" height="38">
+                        </a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+                            <img src="Logo Facebook.png" alt="" width="38" height="38">
+                        </a>
+                        <a href="https://wa.me/541147961456" target="_blank" rel="noopener" aria-label="WhatsApp">
+                            <img src="Logo Whatsapp.png" alt="" width="38" height="38">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

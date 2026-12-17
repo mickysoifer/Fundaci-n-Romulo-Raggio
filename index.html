@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundación Rómulo Raggio</title>
+    <meta name="description" content="Museo, exposiciones, conciertos y talleres en el Palacio Raggio, Vicente López. Salas gratis de lunes a viernes de 13 a 17 hs.">
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+    <header class="encabezado sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-romulo" aria-label="Navegación principal">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="logo fundacion romulo raggio.png" alt="Fundación Rómulo Raggio, ir al inicio" width="120" height="60">
+                </a>
+
+                <button class="navbar-toggler boton-menu" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent"
+                    aria-expanded="false"
+                    aria-label="Abrir menú">
+                    <span class="boton-menu-lineas" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </span>
+                    <span class="boton-menu-texto">Menú</span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-lg-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="agenda.html">Agenda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cursos.html">Cursos y talleres</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="palacio.html">Nuestra historia</a>
+                    </li>
+                        <li class="nav-item item-reserva">
+                            <a class="boton-reserva-nav" href="reservar.html">Reservar entrada</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido">
+        <section id="inicio" class="hero">
+            <div class="container hero-contenido">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-12 col-lg-7 texto-hero">
+                        <h1>
+                            <span class="hero-fundacion">Fundación</span>
+                            <span class="hero-nombre">Rómulo Raggio</span>
+                        </h1>
+                        <p class="descripcion-hero">
+                            Arte, patrimonio y cultura en el Palacio Raggio
+                        </p>
+                        <a class="boton-visita" href="reservar.html">¡Visitanos!</a>
+                    </div>
+
+                    <div class="col-12 col-lg-5 imagen-hero">
+                        <img src="foto 1.jpg" alt="Fachada del Palacio Rómulo Raggio entre los jardines" width="1200" height="1200" fetchpriority="high">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cinta" aria-label="Destacados">
+            <div class="cinta-contenido">
+                <div class="cinta-texto">
+                <span>Talleres y charlas</span>
+                <span class="cinta-signo" aria-hidden="true">∩</span>
+                <span>Gaspar Campos 861</span>
+                <span class="cinta-signo" aria-hidden="true">∩</span>
+                <span>En cartel</span>
+                <span class="cinta-signo" aria-hidden="true">∩</span>
+                <span>Salas gratis</span>
+                <span class="cinta-signo" aria-hidden="true">∩</span>
+                <span>Arte y cultura</span>
+                <span class="cinta-signo" aria-hidden="true">∩</span>
+                </div>
+                <div class="cinta-texto" aria-hidden="true">
+                <span>Talleres y charlas</span>
+                <span class="cinta-signo" aria-hidden="true">∩</span>
+                <span>Gaspar Campos 861</span>
+                <span class="cinta-signo" aria-hidden="true">∩</span>
+                <span>En cartel</span>
+                <span class="cinta-signo" aria-hidden="true">∩</span>
+                <span>Salas gratis</span>
+                <span class="cinta-signo" aria-hidden="true">∩</span>
+                <span>Arte y cultura</span>
+                <span class="cinta-signo" aria-hidden="true">∩</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="palacio" class="seccion-presentacion">
+            <div class="container">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-12 col-lg-5">
+                        <div class="titulo-cartelera">
+                            <h2>Un espacio para el arte y la cultura</h2>
+                        </div>
+                        <p class="bajada-seccion">
+                            La Fundación Rómulo Raggio es un espacio dedicado al arte, la cultura y el conocimiento. A través de su museo, exposiciones, conciertos y propuestas culturales, promueve el encuentro entre artistas, visitantes y distintas expresiones culturales. Su sede, el Palacio Raggio, abre sus puertas para compartir estas experiencias con la comunidad.
+                        </p>
+                        <a href="palacio.html" class="boton-consulta">Conocé su historia</a>
+                    </div>
+
+                    <div class="col-12 col-lg-7">
+                        <div id="carruselPalacio" class="carousel slide" aria-label="Fotos del Palacio Raggio">
+                            <div class="carousel-inner marco-palacio">
+                            <div class="carousel-item active">
+                                <img src="foto 1.jpg" class="d-block w-100" alt="Fachada del Palacio Raggio" loading="lazy">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto 2.jpeg" class="d-block w-100" alt="Interior del Palacio Raggio" loading="lazy">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto 4.jpeg" class="d-block w-100" alt="Jardines del Palacio Raggio" loading="lazy">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto 5.jpeg" class="d-block w-100" alt="Jardines del Palacio Raggio" loading="lazy">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto 6.jpeg" class="d-block w-100" alt="Jardines del Palacio Raggio" loading="lazy">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto 7.jpeg" class="d-block w-100" alt="Jardines del Palacio Raggio" loading="lazy">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto 8.jpeg" class="d-block w-100" alt="Jardines del Palacio Raggio" loading="lazy">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto 9.jpeg" class="d-block w-100" alt="Jardines del Palacio Raggio" loading="lazy">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto 10.jpeg" class="d-block w-100" alt="Jardines del Palacio Raggio" loading="lazy">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto 11.jpeg" class="d-block w-100" alt="Jardines del Palacio Raggio" loading="lazy">
+                            </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carruselPalacio" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Foto anterior</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carruselPalacio" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Foto siguiente</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cartelera" class="seccion-cartelera">
+            <div class="container">
+                <div class="titulo-cartelera">
+                    <h2>En cartelera</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="tarjeta-cartelera">
+                            <div class="marco-imagen">
+                                <img src="Julian_Agosta.jpg" alt="Retrato de Julián Agosta" loading="lazy">
+                            </div>
+                            <h3>Julián Agosta. Homenaje 2026</h3>
+                            <p>Exposición artística en el Museo Rómulo Raggio.</p>
+                            <p class="info-cartelera">Hasta el 27 de noviembre de 2026</p>
+                            <a class="boton-evento" href="reservar.html?actividad=Juli%C3%A1n%20Agosta.%20Homenaje%202026">Reservar entrada</a>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="tarjeta-cartelera">
+                            <div class="marco-imagen">
+                                <img src="ciclo de musica.jpg" alt="Violinista durante un concierto del Ciclo de Música de Cámara" loading="lazy">
+                            </div>
+                            <h3>Ciclo de Música de Cámara</h3>
+                            <p>Una programación de conciertos dedicados a la música clásica.</p>
+                            <p class="info-cartelera">Último concierto: 17 de octubre</p>
+                            <a class="boton-evento" href="reservar.html?actividad=Ciclo%20de%20M%C3%BAsica%20de%20C%C3%A1mara">Reservar entrada</a>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="tarjeta-cartelera">
+                            <div class="marco-imagen">
+                                <img src="degustacion.png" alt="Visita especial al Palacio Raggio con degustación y lírica" loading="lazy">
+                            </div>
+                            <h3>Degustación y lírica</h3>
+                            <p>Una experiencia que combina historia, recorridos guiados, degustación y lírica.</p>
+                            <p class="info-cartelera">Sábado 28 de noviembre de 2026</p>
+                            <a class="boton-evento" href="reservar.html?actividad=Degustaci%C3%B3n%20y%20l%C3%ADrica">Reservar entrada</a>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <div class="separador-greca" aria-hidden="true">
+        <img src="trama greca.png" alt="">
+    </div>
+
+        <section id="visita" class="seccion-visita">
+            <div class="container">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-12 col-lg-5">
+                        <h2>Planificá tu visita</h2>
+                        <p>
+                            Las salas se visitan gratis de lunes a viernes de 13 a 17 hs.
+                            Estamos en Gaspar Campos 861, a tres cuadras de la estación Vicente López.
+                        </p>
+                        <p class="estado-visita">Consultá los horarios antes de venir</p>
+                        <div class="botones-visita">
+                            <a class="boton-visita" href="reservar.html">Reservar entrada</a>
+                            <a href="https://www.google.com/maps/search/?api=1&amp;query=Gaspar+Campos+861+Vicente+Lopez+Buenos+Aires"
+                               target="_blank" rel="noopener" class="boton-consulta">
+                                Horarios y cómo llegar</a>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-7">
+                        <div class="mapa-visita">
+                            <iframe
+                                src="https://www.google.com/maps?q=Gaspar+Campos+861+Vicente+Lopez+Buenos+Aires&amp;output=embed"
+                                title="Mapa: Gaspar Campos 861, Vicente López"
+                                width="100%" height="350"
+                                allowfullscreen=""
+                                loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footerseccion">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-12 col-md-3 footer-logo">
+                    <img src="logo fundacion romulo raggio.png"
+                         class="logo-footer"
+                         alt="Fundación Rómulo Raggio" width="190" height="95">
+                </div>
+                <div class="col-12 col-sm-6 col-md-3">
+                    <h3>Encontranos</h3>
+                    <p class="datos">
+                        Gaspar Campos 861<br>
+                        Vicente López, Buenos Aires
+                    </p>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3">
+                    <h3>Contacto</h3>
+                    <p class="datos">
+                        <a href="tel:+541147961456">+54 11 4796-1456</a><br>
+                        <a href="mailto:museopalacioraggio@gmail.com">museopalacioraggio@gmail.com</a>
+                    </p>
+                </div>
+                <div class="col-12 col-md-3">
+                    <h3>Seguinos</h3>
+                    <div class="redes">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                            <img src="Logo Instagram.png" alt="" width="38" height="38">
+                        </a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+                            <img src="Logo Facebook.png" alt="" width="38" height="38">
+                        </a>
+                        <a href="https://wa.me/541147961456" target="_blank" rel="noopener" aria-label="WhatsApp">
+                            <img src="Logo Whatsapp.png" alt="" width="38" height="38">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
