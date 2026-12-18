@@ -1,23 +1,8 @@
-// Fundación Rómulo Raggio: comportamiento compartido por todas las páginas.
 document.documentElement.classList.add("js");
 
-// ---------------------------------------------------------
-// 1. Navbar: alto real (para el índice fijo de Nuestra historia)
-//    y cierre automático del menú en mobile
-// ---------------------------------------------------------
 (function () {
-    const encabezado = document.querySelector(".encabezado");
     const menu = document.getElementById("navbarSupportedContent");
     const botonMenu = document.querySelector(".boton-menu");
-
-    function medirNavbar() {
-        if (!encabezado || (menu && menu.classList.contains("show"))) return;
-        document.documentElement.style.setProperty("--alto-nav", encabezado.offsetHeight + "px");
-    }
-
-    medirNavbar();
-    window.addEventListener("resize", medirNavbar);
-    window.addEventListener("load", medirNavbar);
 
     if (!menu || !botonMenu) return;
 
@@ -29,14 +14,12 @@ document.documentElement.classList.add("js");
         botonMenu.setAttribute("aria-label", "Abrir menú");
     });
 
-    // Al tocar una opción del menú en mobile, el menú se cierra
     menu.addEventListener("click", function (evento) {
         if (evento.target.closest("a, button") && menu.classList.contains("show")) {
             bootstrap.Collapse.getOrCreateInstance(menu).hide();
         }
     });
 
-    // La tecla Escape también cierra el menú
     document.addEventListener("keydown", function (evento) {
         if (evento.key === "Escape" && menu.classList.contains("show")) {
             bootstrap.Collapse.getOrCreateInstance(menu).hide();
@@ -45,9 +28,6 @@ document.documentElement.classList.add("js");
     });
 })();
 
-// ---------------------------------------------------------
-// 2. Formulario de reserva con confirmación
-// ---------------------------------------------------------
 (function () {
     const form = document.getElementById("formReserva");
     if (!form) return;
@@ -57,7 +37,6 @@ document.documentElement.classList.add("js");
     const fecha = document.getElementById("fecha");
     const avisoFecha = document.getElementById("avisoFecha");
 
-    // Si se llega desde un curso o evento, se muestra qué se está reservando
     const actividad = new URLSearchParams(window.location.search).get("actividad");
     if (actividad) {
         document.getElementById("nombreActividad").textContent = actividad;
@@ -65,12 +44,10 @@ document.documentElement.classList.add("js");
         document.getElementById("reservaActividad").hidden = false;
     }
 
-    // No se puede elegir una fecha pasada
     const hoy = new Date();
     hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
     fecha.min = hoy.toISOString().slice(0, 10);
 
-    // Las salas abren de lunes a viernes
     function validarFecha() {
         fecha.setCustomValidity("");
 
@@ -127,7 +104,6 @@ document.documentElement.classList.add("js");
         mensaje.scrollIntoView({ block: "start" });
     });
 
-    // "Hacer otra reserva" vuelve a mostrar el formulario vacío
     document.getElementById("otraReserva").addEventListener("click", function () {
         form.reset();
         form.classList.remove("validado");
@@ -138,9 +114,6 @@ document.documentElement.classList.add("js");
     });
 })();
 
-// ---------------------------------------------------------
-// 2b. Carrusel de Arquitectura: la leyenda cambia con cada foto
-// ---------------------------------------------------------
 (function () {
     const carrusel = document.getElementById("carruselArquitectura");
     const leyenda = document.getElementById("leyendaArquitectura");
@@ -151,9 +124,6 @@ document.documentElement.classList.add("js");
     });
 })();
 
-// ---------------------------------------------------------
-// 3. Nuestra historia: los capítulos aparecen al hacer scroll
-// ---------------------------------------------------------
 (function () {
     const bloques = document.querySelectorAll(".revelar");
     const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
